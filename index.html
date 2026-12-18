@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Your website work is complete. A professional update from Taha Amin.">
+  <title>Website Work Completed | Taha Amin</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17213a;
+      --muted: #68738a;
+      --line: #e8ebf2;
+      --blue: #4659e8;
+      --green: #14845f;
+      --surface: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 20px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(116, 132, 255, .11), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(75, 196, 159, .10), transparent 30%),
+        #f5f7fb;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(100%, 980px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 4px 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: -.06em;
+    }
+
+    .top-note {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(32px, 7vw, 76px);
+      border: 1px solid rgba(226, 230, 239, .9);
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: 0 24px 80px rgba(34, 48, 86, .09), 0 3px 12px rgba(34, 48, 86, .03);
+    }
+
+    .card::before {
+      position: absolute;
+      top: -150px;
+      right: -120px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(70, 89, 232, .08);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(70, 89, 232, .025), 0 0 0 68px rgba(70, 89, 232, .02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      max-width: 700px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border: 1px solid #d5eee4;
+      border-radius: 999px;
+      background: #f1faf6;
+      color: #18714f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .035em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #21a674;
+      box-shadow: 0 0 0 4px rgba(33, 166, 116, .11);
+    }
+
+    h1 {
+      max-width: 660px;
+      margin: 27px 0 18px;
+      font-size: clamp(42px, 7.2vw, 76px);
+      font-weight: 740;
+      letter-spacing: -.065em;
+      line-height: 1.03;
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .intro {
+      max-width: 590px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 18px);
+      line-height: 1.8;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 38px 0 27px;
+      background: var(--line);
+    }
+
+    .details {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .detail-label {
+      display: block;
+      margin-bottom: 7px;
+      color: #929aae;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .developer {
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .developer:hover {
+      color: var(--blue);
+    }
+
+    .signature {
+      color: #929aae;
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .footer {
+      padding: 22px 10px 0;
+      color: #8a93a7;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 20px 14px;
+      }
+
+      .topbar {
+        margin-bottom: 16px;
+      }
+
+      .top-note {
+        font-size: 10px;
+        letter-spacing: .08em;
+      }
+
+      .card {
+        border-radius: 22px;
+      }
+
+      .details {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .signature {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="https://tahaamin.org" aria-label="Taha Amin, developer">
+        <span class="brand-mark" aria-hidden="true">TA</span>
+        <span>Taha Amin</span>
+      </a>
+      <span class="top-note">A website update</span>
+    </header>
+
+    <section class="card" aria-labelledby="page-title">
+      <div class="content">
+        <div class="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Website work completed
+        </div>
+        <h1 id="page-title">Your website is <span>ready.</span></h1>
+        <p class="intro">
+          We’ve completed the work on your website. Thank you for trusting us
+          with your project — we hope you love the result.
+        </p>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="details">
+          <div>
+            <span class="detail-label">Your developer</span>
+            <a class="developer" href="https://tahaamin.org">tahaamin.org <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="signature">Thoughtfully built. Professionally delivered.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">Designed and developed with care by Taha Amin.</footer>
+  </main>
+</body>
+</html>
