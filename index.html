@@ -66,21 +66,21 @@
       gap: 10px;
       margin-bottom: 36px;
       color: var(--ink);
-      font-size: 14px;
-      font-weight: 650;
-      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .07em;
     }
 
     .brand-mark {
       display: grid;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 5px;
       background: var(--blue);
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: -.04em;
+      letter-spacing: -.06em;
       place-items: center;
     }
 
@@ -131,9 +131,27 @@
       font-size: 13px;
     }
 
+    .status-summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .status-value {
       color: var(--ink);
       font-weight: 600;
+    }
+
+    .author {
+      margin-left: auto;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .author:hover {
+      color: var(--blue);
     }
 
     @media (max-width: 420px) {
@@ -146,10 +164,9 @@
       }
 
       .card-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
+        gap: 10px;
         margin-top: 24px;
+        font-size: 12px;
       }
     }
   </style>
@@ -159,10 +176,10 @@
     <section class="card" aria-labelledby="page-title">
       <div class="card-accent" aria-hidden="true"></div>
       <div class="card-content">
-        <a class="brand" href="https://tahaamin.org" aria-label="Taha Amin, developer">
-          <span class="brand-mark" aria-hidden="true">TA</span>
-          <span>Taha Amin</span>
-        </a>
+        <div class="brand" aria-label="WP Designer Lab">
+          <span class="brand-mark" aria-hidden="true">WP</span>
+          <span>WP DESIGNER LAB</span>
+        </div>
         <div class="status">
           <span class="status-dot" aria-hidden="true"></span>
           Work in progress
@@ -172,8 +189,11 @@
           We’re getting started on your website and will keep you updated as work progresses.
         </p>
         <div class="card-bottom">
-          <span>Project status</span>
-          <span class="status-value">In progress</span>
+          <div class="status-summary">
+            <span>Project status</span>
+            <span class="status-value">In progress</span>
+          </div>
+          <a class="author" href="https://tahaamin.org">Taha Amin</a>
         </div>
       </div>
     </section>
