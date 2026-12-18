@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1eb">
-  <meta name="description" content="Work on your website has officially started. A project update from Taha Amin.">
-  <title>Your Website Project Is Underway | Taha Amin</title>
+  <meta name="theme-color" content="#f0f0f1">
+  <meta name="description" content="Work on your website has started. A project update from Taha Amin.">
+  <title>Website Work Started | Taha Amin</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #18251f;
-      --muted: #aab5ae;
-      --accent: #c9a66b;
-      --surface: #202e27;
+      --blue: #2271b1;
+      --ink: #1d2327;
+      --muted: #646970;
+      --line: #dcdcde;
+      --canvas: #f0f0f1;
     }
 
     * {
@@ -21,111 +22,76 @@
 
     html {
       min-width: 320px;
+      background: var(--canvas);
     }
 
     body {
       min-height: 100vh;
+      min-height: 100svh;
       margin: 0;
-      padding: 36px 24px;
-      display: grid;
-      place-items: center;
-      overflow-x: hidden;
-      background:
-        radial-gradient(ellipse at 14% 12%, rgba(201, 166, 107, .14), transparent 33%),
-        radial-gradient(ellipse at 92% 88%, rgba(73, 101, 80, .10), transparent 34%),
-        #f4f1eb;
       color: var(--ink);
-      font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--canvas);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    .page {
-      width: min(100%, 1080px);
+    main {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 20px;
+      place-items: center;
     }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 0 8px 26px;
+    .card {
+      width: min(100%, 680px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+    }
+
+    .card-accent {
+      height: 5px;
+      background: var(--blue);
+    }
+
+    .card-content {
+      padding: clamp(26px, 6vw, 46px);
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 36px;
       color: var(--ink);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -.02em;
+      font-size: 14px;
+      font-weight: 650;
       text-decoration: none;
     }
 
     .brand-mark {
       display: grid;
-      width: 40px;
-      height: 40px;
-      place-items: center;
-      border: 1px solid rgba(24, 37, 31, .14);
-      border-radius: 14px;
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 15px;
-      letter-spacing: -.06em;
-    }
-
-    .top-note {
-      color: #737e75;
-      font-size: 11px;
+      width: 32px;
+      height: 32px;
+      border-radius: 5px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .card {
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr);
-      gap: clamp(36px, 7vw, 88px);
-      align-items: center;
-      padding: clamp(32px, 7vw, 82px);
-      border: 1px solid rgba(255, 255, 255, .08);
-      border-radius: 30px;
-      background: var(--surface);
-      box-shadow: 0 32px 90px rgba(28, 39, 32, .16), 0 4px 16px rgba(28, 39, 32, .06);
-    }
-
-    .card::before {
-      position: absolute;
-      top: -230px;
-      right: 12%;
-      width: 480px;
-      height: 480px;
-      border: 1px solid rgba(201, 166, 107, .10);
-      border-radius: 50%;
-      box-shadow: 0 0 0 42px rgba(201, 166, 107, .035), 0 0 0 84px rgba(201, 166, 107, .025);
-      content: "";
-      pointer-events: none;
-    }
-
-    .content {
-      position: relative;
-      z-index: 1;
-      max-width: 610px;
+      letter-spacing: -.04em;
+      place-items: center;
     }
 
     .status {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 13px;
-      border: 1px solid rgba(201, 166, 107, .28);
-      border-radius: 999px;
-      background: rgba(201, 166, 107, .08);
-      color: #e2c38f;
+      gap: 8px;
+      color: var(--blue);
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .11em;
+      font-weight: 650;
+      letter-spacing: .04em;
       text-transform: uppercase;
     }
 
@@ -133,189 +99,84 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #85bd91;
-      box-shadow: 0 0 0 4px rgba(133, 189, 145, .12);
+      background: var(--blue);
     }
 
     h1 {
-      max-width: 630px;
-      margin: 30px 0 20px;
-      color: #f7f5ef;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(43px, 6.6vw, 74px);
-      font-weight: 400;
-      letter-spacing: -.055em;
-      line-height: 1.04;
+      max-width: 540px;
+      margin: 16px 0 14px;
+      font-size: clamp(32px, 5.5vw, 46px);
+      font-weight: 650;
+      letter-spacing: -.045em;
+      line-height: 1.12;
     }
 
-    h1 span {
-      color: var(--accent);
-    }
-
-    .intro {
-      max-width: 520px;
+    .message {
+      max-width: 500px;
       margin: 0;
-      color: #b7c0ba;
-      font-size: clamp(16px, 2vw, 18px);
-      line-height: 1.75;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
     }
 
-    .project-status {
-      position: relative;
-      z-index: 1;
-      padding: 26px 0 26px 28px;
-      border-left: 1px solid rgba(255, 255, 255, .14);
-    }
-
-    .panel-label {
-      display: block;
-      margin-bottom: 24px;
-      color: #89978e;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .17em;
-      text-transform: uppercase;
-    }
-
-    .milestone {
-      position: relative;
-      padding: 0 0 25px 24px;
-      border-left: 1px solid rgba(255, 255, 255, .16);
-    }
-
-    .milestone:last-child {
-      padding-bottom: 0;
-      border-left-color: transparent;
-    }
-
-    .milestone-dot {
-      position: absolute;
-      top: 2px;
-      left: -5px;
-      width: 9px;
-      height: 9px;
-      border: 1px solid #69766d;
-      border-radius: 50%;
-      background: var(--surface);
-    }
-
-    .milestone.is-done .milestone-dot {
-      border-color: #85bd91;
-      background: #85bd91;
-    }
-
-    .milestone.is-active .milestone-dot {
-      border-color: var(--accent);
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(201, 166, 107, .13);
-    }
-
-    .milestone-title {
-      display: block;
-      margin-top: -3px;
-      color: #f3f2ed;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .milestone-note {
-      display: block;
-      margin-top: 5px;
-      color: #9eaaa2;
-      font-size: 12px;
-    }
-
-    .signature {
-      margin-top: 38px;
-      color: #89978e;
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
       font-size: 13px;
-      letter-spacing: .02em;
     }
 
-    .footer {
-      padding: 24px 10px 0;
-      color: #7d887f;
-      font-size: 12px;
-      text-align: center;
+    .status-value {
+      color: var(--ink);
+      font-weight: 600;
     }
 
-    @media (max-width: 700px) {
-      body {
-        padding: 24px 16px;
+    @media (max-width: 420px) {
+      main {
+        padding: 14px;
       }
 
-      .topbar {
-        margin: 0 2px 18px;
+      .brand {
+        margin-bottom: 28px;
       }
 
-      .top-note {
-        font-size: 9px;
-        letter-spacing: .12em;
-      }
-
-      .card {
-        grid-template-columns: 1fr;
-        gap: 36px;
-        border-radius: 24px;
-      }
-
-      .project-status {
-        padding: 24px 0 0 22px;
-        border-top: 1px solid rgba(255, 255, 255, .14);
-        border-left: 0;
-      }
-
-      .signature {
-        margin-top: 0;
+      .card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 24px;
       }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <header class="topbar">
-      <a class="brand" href="https://tahaamin.org" aria-label="Taha Amin, developer">
-        <span class="brand-mark" aria-hidden="true">TA</span>
-        <span>Taha Amin</span>
-      </a>
-      <span class="top-note">A project update</span>
-    </header>
-
+  <main>
     <section class="card" aria-labelledby="page-title">
-      <div class="content">
+      <div class="card-accent" aria-hidden="true"></div>
+      <div class="card-content">
+        <a class="brand" href="https://tahaamin.org" aria-label="Taha Amin, developer">
+          <span class="brand-mark" aria-hidden="true">TA</span>
+          <span>Taha Amin</span>
+        </a>
         <div class="status">
           <span class="status-dot" aria-hidden="true"></span>
-          Project in progress
+          Work in progress
         </div>
-        <h1 id="page-title">Work on your website has <span>started.</span></h1>
-        <p class="intro">
-          Your project is officially underway. We’re bringing your vision to
-          life with thoughtful design, careful development, and attention to
-          every detail.
+        <h1 id="page-title">Work on your website has started.</h1>
+        <p class="message">
+          We’re getting started on your website and will keep you updated as work progresses.
         </p>
-        <p class="signature">Thoughtfully built. Every detail, considered.</p>
-      </div>
-      <div class="project-status" aria-label="Project milestones">
-        <span class="panel-label">Your project journey</span>
-        <div class="milestone is-done">
-          <span class="milestone-dot" aria-hidden="true"></span>
-          <span class="milestone-title">Project started</span>
-          <span class="milestone-note">We’re officially underway</span>
-        </div>
-        <div class="milestone is-active">
-          <span class="milestone-dot" aria-hidden="true"></span>
-          <span class="milestone-title">Design &amp; development</span>
-          <span class="milestone-note">In progress</span>
-        </div>
-        <div class="milestone">
-          <span class="milestone-dot" aria-hidden="true"></span>
-          <span class="milestone-title">Your website launch</span>
-          <span class="milestone-note">Coming up</span>
+        <div class="card-bottom">
+          <span>Project status</span>
+          <span class="status-value">In progress</span>
         </div>
       </div>
     </section>
-
-    <footer class="footer">Designed and developed with care by Taha Amin.</footer>
   </main>
 </body>
 </html>
