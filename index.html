@@ -3,225 +3,270 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="Your website work is complete. A professional update from Taha Amin.">
-  <title>Website Work Completed | Taha Amin</title>
+  <meta name="theme-color" content="#f4f1eb">
+  <meta name="description" content="Work on your website has officially started. A project update from Taha Amin.">
+  <title>Your Website Project Is Underway | Taha Amin</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #17213a;
-      --muted: #68738a;
-      --line: #e8ebf2;
-      --blue: #4659e8;
-      --green: #14845f;
-      --surface: #fff;
+      --ink: #18251f;
+      --muted: #aab5ae;
+      --accent: #c9a66b;
+      --surface: #202e27;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      min-width: 320px;
+    }
+
     body {
       min-height: 100vh;
       margin: 0;
-      padding: 32px 20px;
+      padding: 36px 24px;
       display: grid;
       place-items: center;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse at 12% 18%, rgba(116, 132, 255, .11), transparent 34%),
-        radial-gradient(ellipse at 88% 82%, rgba(75, 196, 159, .10), transparent 30%),
-        #f5f7fb;
+        radial-gradient(ellipse at 14% 12%, rgba(201, 166, 107, .14), transparent 33%),
+        radial-gradient(ellipse at 92% 88%, rgba(73, 101, 80, .10), transparent 34%),
+        #f4f1eb;
       color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     .page {
-      width: min(100%, 980px);
+      width: min(100%, 1080px);
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 0 4px 22px;
+      margin: 0 8px 26px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       color: var(--ink);
-      font-size: 14px;
-      font-weight: 750;
+      font-size: 15px;
+      font-weight: 700;
       letter-spacing: -.02em;
       text-decoration: none;
     }
 
     .brand-mark {
       display: grid;
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       place-items: center;
-      border-radius: 12px;
-      background: var(--ink);
-      color: #fff;
-      font-size: 13px;
+      border: 1px solid rgba(24, 37, 31, .14);
+      border-radius: 14px;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
       letter-spacing: -.06em;
     }
 
     .top-note {
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 650;
-      letter-spacing: .12em;
+      color: #737e75;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
       text-transform: uppercase;
     }
 
     .card {
       position: relative;
       overflow: hidden;
-      padding: clamp(32px, 7vw, 76px);
-      border: 1px solid rgba(226, 230, 239, .9);
-      border-radius: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr);
+      gap: clamp(36px, 7vw, 88px);
+      align-items: center;
+      padding: clamp(32px, 7vw, 82px);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 30px;
       background: var(--surface);
-      box-shadow: 0 24px 80px rgba(34, 48, 86, .09), 0 3px 12px rgba(34, 48, 86, .03);
+      box-shadow: 0 32px 90px rgba(28, 39, 32, .16), 0 4px 16px rgba(28, 39, 32, .06);
     }
 
     .card::before {
       position: absolute;
-      top: -150px;
-      right: -120px;
-      width: 360px;
-      height: 360px;
-      border: 1px solid rgba(70, 89, 232, .08);
+      top: -230px;
+      right: 12%;
+      width: 480px;
+      height: 480px;
+      border: 1px solid rgba(201, 166, 107, .10);
       border-radius: 50%;
-      box-shadow: 0 0 0 34px rgba(70, 89, 232, .025), 0 0 0 68px rgba(70, 89, 232, .02);
+      box-shadow: 0 0 0 42px rgba(201, 166, 107, .035), 0 0 0 84px rgba(201, 166, 107, .025);
       content: "";
       pointer-events: none;
     }
 
     .content {
       position: relative;
-      max-width: 700px;
+      z-index: 1;
+      max-width: 610px;
     }
 
     .status {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       padding: 9px 13px;
-      border: 1px solid #d5eee4;
+      border: 1px solid rgba(201, 166, 107, .28);
       border-radius: 999px;
-      background: #f1faf6;
-      color: #18714f;
+      background: rgba(201, 166, 107, .08);
+      color: #e2c38f;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: .035em;
+      letter-spacing: .11em;
+      text-transform: uppercase;
     }
 
     .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #21a674;
-      box-shadow: 0 0 0 4px rgba(33, 166, 116, .11);
+      background: #85bd91;
+      box-shadow: 0 0 0 4px rgba(133, 189, 145, .12);
     }
 
     h1 {
-      max-width: 660px;
-      margin: 27px 0 18px;
-      font-size: clamp(42px, 7.2vw, 76px);
-      font-weight: 740;
-      letter-spacing: -.065em;
-      line-height: 1.03;
+      max-width: 630px;
+      margin: 30px 0 20px;
+      color: #f7f5ef;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(43px, 6.6vw, 74px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1.04;
     }
 
     h1 span {
-      color: var(--blue);
+      color: var(--accent);
     }
 
     .intro {
-      max-width: 590px;
+      max-width: 520px;
       margin: 0;
-      color: var(--muted);
+      color: #b7c0ba;
       font-size: clamp(16px, 2vw, 18px);
-      line-height: 1.8;
+      line-height: 1.75;
     }
 
-    .divider {
-      height: 1px;
-      margin: 38px 0 27px;
-      background: var(--line);
+    .project-status {
+      position: relative;
+      z-index: 1;
+      padding: 26px 0 26px 28px;
+      border-left: 1px solid rgba(255, 255, 255, .14);
     }
 
-    .details {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .detail-label {
+    .panel-label {
       display: block;
-      margin-bottom: 7px;
-      color: #929aae;
-      font-size: 11px;
+      margin-bottom: 24px;
+      color: #89978e;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: .12em;
+      letter-spacing: .17em;
       text-transform: uppercase;
     }
 
-    .developer {
-      color: var(--ink);
-      font-size: 16px;
-      font-weight: 700;
-      text-decoration: none;
+    .milestone {
+      position: relative;
+      padding: 0 0 25px 24px;
+      border-left: 1px solid rgba(255, 255, 255, .16);
     }
 
-    .developer:hover {
-      color: var(--blue);
+    .milestone:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    .milestone-dot {
+      position: absolute;
+      top: 2px;
+      left: -5px;
+      width: 9px;
+      height: 9px;
+      border: 1px solid #69766d;
+      border-radius: 50%;
+      background: var(--surface);
+    }
+
+    .milestone.is-done .milestone-dot {
+      border-color: #85bd91;
+      background: #85bd91;
+    }
+
+    .milestone.is-active .milestone-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(201, 166, 107, .13);
+    }
+
+    .milestone-title {
+      display: block;
+      margin-top: -3px;
+      color: #f3f2ed;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .milestone-note {
+      display: block;
+      margin-top: 5px;
+      color: #9eaaa2;
+      font-size: 12px;
     }
 
     .signature {
-      color: #929aae;
+      margin-top: 38px;
+      color: #89978e;
       font-size: 13px;
-      text-align: right;
+      letter-spacing: .02em;
     }
 
     .footer {
-      padding: 22px 10px 0;
-      color: #8a93a7;
+      padding: 24px 10px 0;
+      color: #7d887f;
       font-size: 12px;
       text-align: center;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 700px) {
       body {
-        padding: 20px 14px;
+        padding: 24px 16px;
       }
 
       .topbar {
-        margin-bottom: 16px;
+        margin: 0 2px 18px;
       }
 
       .top-note {
-        font-size: 10px;
-        letter-spacing: .08em;
+        font-size: 9px;
+        letter-spacing: .12em;
       }
 
       .card {
-        border-radius: 22px;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        border-radius: 24px;
       }
 
-      .details {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 18px;
+      .project-status {
+        padding: 24px 0 0 22px;
+        border-top: 1px solid rgba(255, 255, 255, .14);
+        border-left: 0;
       }
 
       .signature {
-        text-align: left;
+        margin-top: 0;
       }
     }
   </style>
@@ -233,27 +278,39 @@
         <span class="brand-mark" aria-hidden="true">TA</span>
         <span>Taha Amin</span>
       </a>
-      <span class="top-note">A website update</span>
+      <span class="top-note">A project update</span>
     </header>
 
     <section class="card" aria-labelledby="page-title">
       <div class="content">
         <div class="status">
           <span class="status-dot" aria-hidden="true"></span>
-          Website work completed
+          Project in progress
         </div>
-        <h1 id="page-title">Your website is <span>ready.</span></h1>
+        <h1 id="page-title">Work on your website has <span>started.</span></h1>
         <p class="intro">
-          We’ve completed the work on your website. Thank you for trusting us
-          with your project — we hope you love the result.
+          Your project is officially underway. We’re bringing your vision to
+          life with thoughtful design, careful development, and attention to
+          every detail.
         </p>
-        <div class="divider" aria-hidden="true"></div>
-        <div class="details">
-          <div>
-            <span class="detail-label">Your developer</span>
-            <a class="developer" href="https://tahaamin.org">tahaamin.org <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="signature">Thoughtfully built. Professionally delivered.</div>
+        <p class="signature">Thoughtfully built. Every detail, considered.</p>
+      </div>
+      <div class="project-status" aria-label="Project milestones">
+        <span class="panel-label">Your project journey</span>
+        <div class="milestone is-done">
+          <span class="milestone-dot" aria-hidden="true"></span>
+          <span class="milestone-title">Project started</span>
+          <span class="milestone-note">We’re officially underway</span>
+        </div>
+        <div class="milestone is-active">
+          <span class="milestone-dot" aria-hidden="true"></span>
+          <span class="milestone-title">Design &amp; development</span>
+          <span class="milestone-note">In progress</span>
+        </div>
+        <div class="milestone">
+          <span class="milestone-dot" aria-hidden="true"></span>
+          <span class="milestone-title">Your website launch</span>
+          <span class="milestone-note">Coming up</span>
         </div>
       </div>
     </section>
