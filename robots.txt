@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tahaamindev.github.io/wp-designer-lab/sitemap.xml

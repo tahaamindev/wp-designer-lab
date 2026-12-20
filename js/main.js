@@ -1,0 +1,264 @@
+/* ==========================================================================
+   WP DESIGNER LAB — site behaviour (vanilla JS, deferred)
+   Modules: nav · header · reveal · prices · booking · whatsapp · form · analytics
+   ========================================================================== */
+(function () {
+  "use strict";
+  var cfg = window.WPDL || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
+  };
+
+  /* ---------- Analytics helper (no-op until GA is loaded) ---------- */
+  function track(name, params) {
+    if (typeof window.gtag === "function") { window.gtag("event", name, params || {}); }
+  }
+
+  /* ---------- Mobile navigation ---------- */
+  function initNav() {
+    var toggle = $(".menu-toggle"), nav = $("#primary-nav");
+    if (!toggle || !nav) return;
+    var mq = window.matchMedia("(min-width: 1100px)");
+    function setOpen(open, returnFocus) {
+      nav.classList.toggle("is-open", open);
+      document.body.classList.toggle("nav-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (!open && returnFocus) toggle.focus();
+    }
+    toggle.addEventListener("click", function () { setOpen(toggle.getAttribute("aria-expanded") !== "true"); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", function (e) {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      if (e.key === "Escape") { setOpen(false, true); return; }
+      if (e.key === "Tab") { /* keep focus inside menu while open */
+        var f = [toggle].concat($$("a[href], button", nav)).filter(function (el) { return el.offsetParent !== null; });
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    var onChange = function () { if (mq.matches) setOpen(false); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange); else mq.addListener(onChange);
+  }
+
+  /* ---------- Header shadow once scrolled (IntersectionObserver, no scroll handler) ---------- */
+  function initHeader() {
+    var header = $(".site-header");
+    if (!header || !("IntersectionObserver" in window)) return;
+    var sentinel = document.createElement("div");
+    sentinel.setAttribute("aria-hidden", "true");
+    sentinel.className = "visually-hidden";
+    sentinel.style.cssText = "position:absolute;top:0;left:0;height:1px;width:1px";
+    document.body.insertBefore(sentinel, document.body.firstChild);
+    new IntersectionObserver(function (en) { header.classList.toggle("is-scrolled", !en[0].isIntersecting); }, { rootMargin: "40px 0px 0px 0px" }).observe(sentinel);
+  }
+
+  /* ---------- Reveal on scroll (below-the-fold elements only; content never hidden for no-JS) ---------- */
+  function initReveal() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    $$("[data-reveal]").forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return; /* already visible: leave alone */
+      el.classList.add("will-reveal");
+      io.observe(el);
+    });
+  }
+
+  /* ---------- Prices from config ---------- */
+  function initPrices() {
+    if (!cfg.prices) return;
+    var fmt = new Intl.NumberFormat("en-PK");
+    $$("[data-price]").forEach(function (el) {
+      var v = cfg.prices[el.getAttribute("data-price")];
+      if (typeof v === "number") el.textContent = "PKR " + fmt.format(v);
+    });
+  }
+
+  /* ---------- Optional booking URL (Calendly / Cal.com) ---------- */
+  function initBooking() {
+    if (!cfg.bookingUrl) return;
+    $$("[data-consult]").forEach(function (a) {
+      a.setAttribute("href", cfg.bookingUrl);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    });
+  }
+
+  /* ---------- WhatsApp chat widget ---------- */
+  function initWhatsApp() {
+    if (!cfg.whatsappNumber) return;
+    var link = "https://wa.me/" + cfg.whatsappNumber + "?text=" + encodeURIComponent(cfg.whatsappMessage || "");
+    var base = (document.documentElement.getAttribute("data-base") || "");
+    var wrap = document.createElement("div");
+    wrap.className = "wa-widget";
+    wrap.innerHTML =
+      '<div class="wa-panel" id="wa-panel" role="dialog" aria-label="Chat with WP DESIGNER LAB on WhatsApp" hidden>' +
+        '<div class="wa-head"><img src="' + base + 'images/brand/logo-112.webp" alt="" width="38" height="38">' +
+          '<div><strong>WP DESIGNER LAB</strong><span>Message me on WhatsApp</span></div>' +
+          '<button type="button" class="wa-close" aria-label="Close chat panel"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>' +
+        '<div class="wa-body"><p class="wa-bubble">Hello! Welcome to WP DESIGNER LAB. How can I help you with your website project today?<small>Umar</small></p>' +
+          '<a class="btn btn-wa btn-block" href="' + link + '" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Message on WhatsApp</a></div>' +
+      '</div>' +
+      '<button type="button" class="wa-fab" aria-expanded="false" aria-controls="wa-panel" aria-label="Chat with us on WhatsApp">' +
+        '<svg class="icon icon-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg><svg class="icon icon-x" aria-hidden="true"><use href="#i-x"/></svg></button>';
+    document.body.appendChild(wrap);
+    var fab = $(".wa-fab", wrap), panel = $(".wa-panel", wrap), cta = $(".btn-wa", wrap);
+    function open(o, focusBack) {
+      panel.hidden = !o;
+      panel.classList.toggle("is-open", o);
+      fab.setAttribute("aria-expanded", String(o));
+      fab.setAttribute("aria-label", o ? "Close WhatsApp chat" : "Chat with us on WhatsApp");
+      if (o) { cta.focus(); track("whatsapp_widget_open"); } else if (focusBack) fab.focus();
+    }
+    fab.addEventListener("click", function () { open(panel.hidden); });
+    $(".wa-close", wrap).addEventListener("click", function () { open(false, true); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) open(false, true); });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !wrap.contains(e.target)) open(false); });
+  }
+
+  /* ---------- Contact / consultation form ---------- */
+  function initForm() {
+    var form = $("#inquiry-form");
+    if (!form) return;
+    var status = $("#form-status"), submit = $("#form-submit");
+    var loadedAt = Date.now();
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var phoneRe = /^[+\d][\d\s\-()]{6,19}$/;
+
+    /* Consultation deep link: contact.html?type=consultation */
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("type") === "consultation") {
+      var sel = $("#service"); if (sel) sel.value = "Book a Consultation";
+      var banner = $("#consult-banner"); if (banner) banner.classList.add("is-visible");
+    }
+    if (params.get("sent") === "1") { var st = $("#form-status"); if (st) { st.className = "form-status is-visible is-success"; st.innerHTML = "<strong>Thank you — your inquiry has been sent.</strong> I will reply by email or phone, usually within one working day."; } }
+    var wantedService = params.get("service");
+    if (wantedService) { var s2 = $("#service"); if (s2) { var opt = $$("option", s2).filter(function (o) { return o.value === wantedService; })[0]; if (opt) s2.value = wantedService; } }
+    var wantedPkg = params.get("package");
+    if (wantedPkg) { var msg = $("#message"); if (msg && !msg.value) msg.value = "I am interested in the " + wantedPkg + " package. "; }
+
+    var rules = {
+      name: function (v) { return v.trim().length >= 2 ? "" : "Please enter your full name."; },
+      email: function (v) { return emailRe.test(v.trim()) ? "" : "Please enter a valid email address, for example name@example.com."; },
+      phone: function (v) { return !v.trim() || phoneRe.test(v.trim()) ? "" : "Please enter a valid phone number, or leave this blank."; },
+      service: function (v) { return v ? "" : "Please choose the service you need."; },
+      message: function (v) { return v.trim().length >= 20 ? "" : "Please describe your project in at least 20 characters."; }
+    };
+    function setError(field, msg) {
+      var wrap = field.closest(".field"), err = $(".field-error", wrap);
+      wrap.classList.toggle("has-error", !!msg);
+      field.setAttribute("aria-invalid", msg ? "true" : "false");
+      if (err) { err.textContent = msg; field.setAttribute("aria-describedby", err.id); }
+    }
+    function validateField(field) {
+      var rule = rules[field.name]; if (!rule) return true;
+      var msg = rule(field.value); setError(field, msg); return !msg;
+    }
+    $$("input, select, textarea", form).forEach(function (f) {
+      if (!rules[f.name]) return;
+      f.addEventListener("blur", function () { validateField(f); });
+      f.addEventListener("input", function () { if (f.getAttribute("aria-invalid") === "true") validateField(f); });
+    });
+    function show(type, html) {
+      status.className = "form-status is-visible is-" + type;
+      status.innerHTML = html;
+      status.setAttribute("tabindex", "-1");
+      status.focus();
+      status.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      status.className = "form-status";
+      var firstBad = null;
+      $$("input, select, textarea", form).forEach(function (f) { if (rules[f.name] && !validateField(f) && !firstBad) firstBad = f; });
+      if (firstBad) { firstBad.focus(); return; }
+
+      /* Spam protection: honeypot, minimum fill time, short cooldown */
+      var honey = $("[name=_honey]", form);
+      if (honey && honey.value) { show("success", "<strong>Thank you.</strong> Your message has been received."); return; }
+      if (Date.now() - loadedAt < 4000) { show("error", "Please review your message for a moment, then press Send again."); return; }
+      var last = parseInt(store.get("wpdl-last-send") || "0", 10);
+      if (last && Date.now() - last < 60000) { show("error", "Your previous message was just sent. Please wait a minute before sending another."); return; }
+
+      var data = new FormData(form);
+      data.set("_subject", "New website inquiry from " + (data.get("name") || "visitor") + " — " + (data.get("service") || "WP DESIGNER LAB"));
+      data.set("_template", "table");
+      data.set("_captcha", "false");
+      submit.disabled = true;
+      var label = submit.textContent; submit.textContent = "Sending…";
+
+      fetch(cfg.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
+        .then(function (res) {
+          var okFlag = res.body && (res.body.success === true || res.body.success === "true");
+          if (res.ok && okFlag) {
+            store.set("wpdl-last-send", String(Date.now()));
+            form.reset(); loadedAt = Date.now();
+            show("success", "<strong>Thank you — your inquiry has been sent.</strong> I will reply by email or phone, usually within one working day.");
+            track("generate_lead", { form: "inquiry", service: String(data.get("service") || "") });
+          } else { throw new Error((res.body && res.body.message) || "Delivery failed"); }
+        })
+        .catch(function () {
+          show("error", "<strong>Sorry, your message could not be sent.</strong> Please try again, or reach me directly on <a href=\"https://wa.me/" + cfg.whatsappNumber + "\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp</a> or at <a href=\"mailto:" + cfg.email + "\">" + cfg.email + "</a>.");
+        })
+        .then(function () { submit.disabled = false; submit.textContent = label; });
+    });
+  }
+
+  /* ---------- Analytics (GA4, consent-gated; nothing loads without an ID) ---------- */
+  function loadGA(id) {
+    if (window.__wpdlGA) return; window.__wpdlGA = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id, { anonymize_ip: true });
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+  }
+  function initAnalytics() {
+    if (!/^G-[A-Z0-9]{6,}$/.test(cfg.ga4Id || "")) return;
+    var c = store.get("wpdl-consent");
+    if (c === "granted") { loadGA(cfg.ga4Id); return; }
+    if (c === "denied") return;
+    var base = document.documentElement.getAttribute("data-base") || "";
+    var bar = document.createElement("div");
+    bar.className = "consent"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Cookie consent");
+    bar.innerHTML = '<div class="consent-inner"><p>This site can use Google Analytics to understand which pages are useful. It only loads if you accept. See the <a href="' + base + 'privacy-policy.html">Privacy Policy</a>.</p>' +
+      '<div class="btn-row"><button type="button" class="btn btn-ghost-light btn-sm" data-consent="denied">Decline</button><button type="button" class="btn btn-light btn-sm" data-consent="granted">Accept</button></div></div>';
+    document.body.appendChild(bar);
+    document.body.classList.add("has-consent");
+    document.body.style.setProperty("--consent-h", bar.offsetHeight + "px");
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-consent]"); if (!b) return;
+      var v = b.getAttribute("data-consent"); store.set("wpdl-consent", v);
+      bar.remove(); document.body.classList.remove("has-consent");
+      if (v === "granted") loadGA(cfg.ga4Id);
+    });
+  }
+  function initTracking() {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a"); if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("wa.me") > -1) track("whatsapp_click", { link_text: a.textContent.trim().slice(0, 60) });
+      else if (href.indexOf("tel:") === 0) track("phone_click");
+      else if (href.indexOf("mailto:") === 0) track("email_click");
+      else if (a.classList.contains("btn")) track("cta_click", { link_text: a.textContent.trim().slice(0, 60), link_url: href });
+    });
+  }
+
+  function init() {
+    initNav(); initHeader(); initPrices(); initBooking(); initWhatsApp(); initForm(); initAnalytics(); initTracking(); initReveal();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
