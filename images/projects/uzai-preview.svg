@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbfa"/><stop offset="1" stop-color="#e7f1ee"/></linearGradient>
+ <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#063f3b"/><stop offset="1" stop-color="#087c70"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#143b37" flood-opacity=".12"/></filter>
+</defs>
+<rect width="1440" height="810" fill="url(#bg)"/>
+<rect x="0" y="0" width="1440" height="82" fill="#fff"/>
+<text x="78" y="51" font-family="Arial,sans-serif" font-size="31" font-weight="800" fill="#073e3a">UZAI <tspan fill="#159b88">LEARNING</tspan></text>
+<text x="920" y="49" font-family="Arial,sans-serif" font-size="17" fill="#405b58">Home　 Jobs　 Past Papers　 Books　 Contact</text>
+<rect x="62" y="116" width="1316" height="360" rx="22" fill="url(#hero)"/>
+<circle cx="1195" cy="150" r="220" fill="#fff" opacity=".055"/>
+<circle cx="1280" cy="460" r="250" fill="#fff" opacity=".045"/>
+<text x="122" y="192" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#a8e5d7">LEARN • PREPARE • SUCCEED</text>
+<text x="122" y="270" font-family="Arial,sans-serif" font-size="57" font-weight="800" fill="#fff">Your preparation,</text>
+<text x="122" y="336" font-family="Arial,sans-serif" font-size="57" font-weight="800" fill="#f1d28a">all in one place.</text>
+<text x="124" y="383" font-family="Arial,sans-serif" font-size="21" fill="#d8ebe6">Jobs updates, past papers, PDF books and test preparation resources.</text>
+<rect x="122" y="414" width="184" height="43" rx="7" fill="#d1a64e"/>
+<text x="151" y="442" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">Explore Resources</text>
+<g filter="url(#shadow)">
+ <rect x="90" y="520" width="292" height="205" rx="15" fill="#fff"/>
+ <rect x="410" y="520" width="292" height="205" rx="15" fill="#fff"/>
+ <rect x="730" y="520" width="292" height="205" rx="15" fill="#fff"/>
+ <rect x="1050" y="520" width="292" height="205" rx="15" fill="#fff"/>
+</g>
+<g font-family="Arial,sans-serif">
+ <circle cx="145" cy="583" r="27" fill="#e4f5f0"/><text x="132" y="592" font-size="24" fill="#087c70">▣</text>
+ <text x="126" y="641" font-size="24" font-weight="700" fill="#173c39">Latest Jobs</text><text x="126" y="674" font-size="16" fill="#71817e">Updates &amp; opportunities</text>
+ <circle cx="465" cy="583" r="27" fill="#e4f5f0"/><text x="452" y="592" font-size="24" fill="#087c70">▤</text>
+ <text x="446" y="641" font-size="24" font-weight="700" fill="#173c39">Past Papers</text><text x="446" y="674" font-size="16" fill="#71817e">Practice by category</text>
+ <circle cx="785" cy="583" r="27" fill="#e4f5f0"/><text x="772" y="592" font-size="24" fill="#087c70">▧</text>
+ <text x="766" y="641" font-size="24" font-weight="700" fill="#173c39">PDF Books</text><text x="766" y="674" font-size="16" fill="#71817e">Study resources</text>
+ <circle cx="1105" cy="583" r="27" fill="#e4f5f0"/><text x="1092" y="592" font-size="24" fill="#087c70">✓</text>
+ <text x="1086" y="641" font-size="24" font-weight="700" fill="#173c39">Solved MCQs</text><text x="1086" y="674" font-size="16" fill="#71817e">Test preparation</text>
+</g>
+<text x="720" y="780" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" letter-spacing="2" fill="#6e8882">ILLUSTRATIVE PROJECT PREVIEW · UZAILEARNING.COM</text>
+</svg>

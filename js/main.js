@@ -257,8 +257,122 @@
     });
   }
 
+
+  /* ---------- Homepage project slideshow (5-second interval) ---------- */
+  function initHeroSlideshow() {
+    var image = $("#hero-slide-image");
+    var dotsWrap = $("#hero-slide-dots");
+    if (!image || !dotsWrap) return;
+
+    var slides = [
+      {
+        src: "images/projects/toplawyers-1200.webp",
+        alt: "Top Lawyers website homepage, a legal services website developed by WP Designer Lab",
+        url: "toplawyers.com.pk",
+        title: "Top Lawyers",
+        category: "LEGAL SERVICES WEBSITE",
+        description: "Custom WordPress design & development"
+      },
+      {
+        src: "images/projects/ucss-1200.webp",
+        alt: "United City School System website homepage developed by WP Designer Lab",
+        url: "ucss.edu.pk",
+        title: "United City School System",
+        category: "EDUCATION WEBSITE",
+        description: "School website & admissions information"
+      },
+      {
+        src: "images/projects/falcon-1200.webp",
+        alt: "Falcon Grammar School website homepage developed by WP Designer Lab",
+        url: "falcongrammarschool.com",
+        title: "Falcon Grammar School",
+        category: "SCHOOL WEBSITE",
+        description: "Education-focused website design & development"
+      },
+      {
+        src: "images/projects/uzai-preview.svg",
+        alt: "Illustrative preview of the UZAI Learning online education and test preparation platform",
+        url: "uzailearning.com",
+        title: "UZAI Learning",
+        category: "OWN DIGITAL PLATFORM",
+        description: "Jobs, past papers & learning resources"
+      }
+    ];
+
+    var title = $("#hero-slide-title");
+    var url = $("#hero-slide-url");
+    var category = $("#hero-slide-category");
+    var description = $("#hero-slide-description");
+    var counter = $("#hero-slide-count");
+    var prev = $("#hero-slide-prev");
+    var next = $("#hero-slide-next");
+    var dots = $$("button", dotsWrap);
+    var current = 0;
+    var timer = null;
+    var interval = 5000;
+
+    slides.forEach(function (slide, i) {
+      if (i === 0) return;
+      var preload = new Image();
+      preload.src = slide.src;
+    });
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      var slide = slides[current];
+      image.classList.add("is-changing");
+      window.setTimeout(function () {
+        image.src = slide.src;
+        image.alt = slide.alt;
+        if (title) title.textContent = slide.title;
+        if (url) url.textContent = slide.url;
+        if (category) category.textContent = slide.category;
+        if (description) description.textContent = slide.description;
+        if (counter) counter.innerHTML = String(current + 1).padStart(2, "0") + " <b>/ " + String(slides.length).padStart(2, "0") + "</b>";
+        dots.forEach(function (dot, i) {
+          var active = i === current;
+          dot.classList.toggle("is-active", active);
+          if (active) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+        image.onload = function () { image.classList.remove("is-changing"); };
+        if (image.complete) image.classList.remove("is-changing");
+      }, 220);
+    }
+
+    function stop() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+    function start() {
+      stop();
+      if (reduceMotion || document.hidden) return;
+      timer = window.setInterval(function () { show(current + 1); }, interval);
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () { show(i); start(); });
+    });
+    if (prev) prev.addEventListener("click", function () { show(current - 1); start(); });
+    if (next) next.addEventListener("click", function () { show(current + 1); start(); });
+
+    var visual = $(".hero-visual");
+    if (visual) {
+      visual.addEventListener("mouseenter", stop);
+      visual.addEventListener("mouseleave", start);
+      visual.addEventListener("focusin", stop);
+      visual.addEventListener("focusout", function (e) {
+        if (!visual.contains(e.relatedTarget)) start();
+      });
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else start();
+    });
+    start();
+  }
+
   function init() {
-    initNav(); initHeader(); initPrices(); initBooking(); initWhatsApp(); initForm(); initAnalytics(); initTracking(); initReveal();
+    initNav(); initHeader(); initHeroSlideshow(); initPrices(); initBooking(); initWhatsApp(); initForm(); initAnalytics(); initTracking(); initReveal();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

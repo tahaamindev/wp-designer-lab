@@ -1,0 +1,15 @@
+WP DESIGNER LAB — HERO UPDATE
+
+What changed:
+- Homepage hero now uses the remaining viewport height below the sticky header.
+- Right-side project showcase is vertically centered and redesigned as a premium browser mockup.
+- Project slideshow advances every 5 seconds and includes previous/next and dot controls.
+- Slideshow pauses while hovered/focused or when the browser tab is hidden.
+- Reduced-motion preferences are respected.
+- Existing pages, navigation, forms, WhatsApp widget, pricing, SEO metadata, and other site content were kept intact.
+
+UZAI Learning image note:
+The uploaded ZIP did not contain a UZAI Learning screenshot. To avoid presenting an unrelated image as real work, an illustrative UZAI Learning project preview was created at:
+images/projects/uzai-preview.svg
+
+When you have the actual UZAI homepage screenshot, replace this illustrative preview and update the fourth slide's src in js/main.js to the new asset path.
