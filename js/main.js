@@ -1,6 +1,6 @@
 /* ==========================================================================
    WP DESIGNER LAB — site behaviour (vanilla JS, deferred)
-   Modules: nav · header · reveal · prices · booking · whatsapp · form · analytics
+   Modules: nav · header · reveal · booking · whatsapp · form · analytics
    ========================================================================== */
 (function () {
   "use strict";
@@ -70,16 +70,6 @@
       if (el.getBoundingClientRect().top < window.innerHeight) return; /* already visible: leave alone */
       el.classList.add("will-reveal");
       io.observe(el);
-    });
-  }
-
-  /* ---------- Prices from config ---------- */
-  function initPrices() {
-    if (!cfg.prices) return;
-    var fmt = new Intl.NumberFormat("en-PK");
-    $$("[data-price]").forEach(function (el) {
-      var v = cfg.prices[el.getAttribute("data-price")];
-      if (typeof v === "number") el.textContent = "PKR " + fmt.format(v);
     });
   }
 
@@ -269,6 +259,7 @@
         src: "images/projects/toplawyers-1200.webp",
         alt: "Top Lawyers website homepage, a legal services website developed by WP Designer Lab",
         url: "toplawyers.com.pk",
+        href: "https://toplawyers.com.pk/",
         title: "Top Lawyers",
         category: "LEGAL SERVICES WEBSITE",
         description: "Custom WordPress design & development"
@@ -277,6 +268,7 @@
         src: "images/projects/ucss-1200.webp",
         alt: "United City School System website homepage developed by WP Designer Lab",
         url: "ucss.edu.pk",
+        href: "https://ucss.edu.pk/",
         title: "United City School System",
         category: "EDUCATION WEBSITE",
         description: "School website & admissions information"
@@ -285,17 +277,37 @@
         src: "images/projects/falcon-1200.webp",
         alt: "Falcon Grammar School website homepage developed by WP Designer Lab",
         url: "falcongrammarschool.com",
+        href: "https://falcongrammarschool.com/",
         title: "Falcon Grammar School",
         category: "SCHOOL WEBSITE",
         description: "Education-focused website design & development"
       },
       {
-        src: "images/projects/uzai-preview.svg",
-        alt: "Illustrative preview of the UZAI Learning online education and test preparation platform",
+        src: "images/projects/jobzinfo-1200.webp",
+        alt: "Jobzinfo jobs and careers website homepage built by WP Designer Lab",
+        url: "jobzinfo.pk",
+        href: "https://jobzinfo.pk/",
+        title: "Jobzinfo",
+        category: "OWN JOB PORTAL",
+        description: "Jobs, careers and listings platform"
+      },
+      {
+        src: "images/projects/uzai-1200.webp",
+        alt: "UZAI Learning educational resources platform homepage built by WP Designer Lab",
         url: "uzailearning.com",
+        href: "https://uzailearning.com/",
         title: "UZAI Learning",
         category: "OWN DIGITAL PLATFORM",
         description: "Jobs, past papers & learning resources"
+      },
+      {
+        src: "images/projects/gardenguard-1200.webp",
+        alt: "Gardens Guard website homepage built by WP Designer Lab",
+        url: "gardensguard.com.pk",
+        href: "https://gardensguard.com.pk/",
+        title: "Gardens Guard",
+        category: "SERVICE WEBSITE",
+        description: "Garden care and maintenance website"
       }
     ];
 
@@ -303,6 +315,7 @@
     var url = $("#hero-slide-url");
     var category = $("#hero-slide-category");
     var description = $("#hero-slide-description");
+    var link = $("#hero-slide-link");
     var counter = $("#hero-slide-count");
     var prev = $("#hero-slide-prev");
     var next = $("#hero-slide-next");
@@ -328,6 +341,7 @@
         if (url) url.textContent = slide.url;
         if (category) category.textContent = slide.category;
         if (description) description.textContent = slide.description;
+        if (link) { link.href = slide.href || ("https://" + slide.url); link.setAttribute("aria-label", "Visit " + slide.title + " website"); }
         if (counter) counter.innerHTML = String(current + 1).padStart(2, "0") + " <b>/ " + String(slides.length).padStart(2, "0") + "</b>";
         dots.forEach(function (dot, i) {
           var active = i === current;
@@ -372,7 +386,7 @@
   }
 
   function init() {
-    initNav(); initHeader(); initHeroSlideshow(); initPrices(); initBooking(); initWhatsApp(); initForm(); initAnalytics(); initTracking(); initReveal();
+    initNav(); initHeader(); initHeroSlideshow(); initBooking(); initWhatsApp(); initForm(); initAnalytics(); initTracking(); initReveal();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

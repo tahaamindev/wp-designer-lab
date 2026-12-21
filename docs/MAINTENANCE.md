@@ -3,7 +3,7 @@
 ## Settings: `js/config.js`
 | Setting | What it does |
 |---|---|
-| `email`, `phoneDisplay`, `phoneTel`, `whatsappNumber`, `whatsappMessage` | Used by the WhatsApp widget and the form error message. Contact details are also written in the HTML (search "tahaamin.dev@gmail.com" and "5845842") so they work without JavaScript and for search engines. |
+| `email`, `phoneDisplay`, `phoneTel`, `whatsappNumber`, `whatsappMessage` | Used by the WhatsApp widget and the form error message. Contact details are also written in the HTML (search "wpdesignerlab@gmail.com" and "5845842") so they work without JavaScript and for search engines. |
 | `formEndpoint` | Contact form delivery (FormSubmit). See below. |
 | `ga4Id` | Paste a real GA4 Measurement ID (`G-XXXXXXXXXX`). Empty = no analytics code loads at all. |
 | `bookingUrl` | Paste a Calendly or Cal.com URL. Every "Book a Consultation" link then opens it instead of the contact form. |
@@ -12,7 +12,7 @@
 ## Contact form (FormSubmit) — one-time activation
 1. Deploy the site (or open the live contact page).
 2. Submit the form once with real details.
-3. FormSubmit emails **tahaamin.dev@gmail.com** an activation message. Click its link once (check Spam).
+3. FormSubmit emails **wpdesignerlab@gmail.com** an activation message. Click its link once (check Spam).
 4. Submit again and confirm the inquiry arrives.
 
 Until step 3 is done, the form shows its honest error message with the WhatsApp and email fallback; it never fakes success.
