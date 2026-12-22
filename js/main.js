@@ -228,11 +228,18 @@
       '<div class="btn-row"><button type="button" class="btn btn-ghost-light btn-sm" data-consent="denied">Decline</button><button type="button" class="btn btn-light btn-sm" data-consent="granted">Accept</button></div></div>';
     document.body.appendChild(bar);
     document.body.classList.add("has-consent");
-    document.body.style.setProperty("--consent-h", bar.offsetHeight + "px");
+    function syncConsentHeight() {
+      if (!bar.isConnected) return;
+      document.body.style.setProperty("--consent-h", bar.offsetHeight + "px");
+    }
+    syncConsentHeight();
+    window.addEventListener("resize", syncConsentHeight);
+    if ("ResizeObserver" in window) new ResizeObserver(syncConsentHeight).observe(bar);
     bar.addEventListener("click", function (e) {
       var b = e.target.closest("[data-consent]"); if (!b) return;
       var v = b.getAttribute("data-consent"); store.set("wpdl-consent", v);
       bar.remove(); document.body.classList.remove("has-consent");
+      document.body.style.removeProperty("--consent-h");
       if (v === "granted") loadGA(cfg.ga4Id);
     });
   }
@@ -259,63 +266,36 @@
         src: "images/projects/toplawyers-1200.webp",
         alt: "Top Lawyers website homepage, a legal services website developed by WP Designer Lab",
         url: "toplawyers.com.pk",
-        href: "https://toplawyers.com.pk/",
-        title: "Top Lawyers",
-        category: "LEGAL SERVICES WEBSITE",
-        description: "Custom WordPress design & development"
       },
       {
         src: "images/projects/ucss-1200.webp",
         alt: "United City School System website homepage developed by WP Designer Lab",
         url: "ucss.edu.pk",
-        href: "https://ucss.edu.pk/",
-        title: "United City School System",
-        category: "EDUCATION WEBSITE",
-        description: "School website & admissions information"
       },
       {
         src: "images/projects/falcon-1200.webp",
         alt: "Falcon Grammar School website homepage developed by WP Designer Lab",
         url: "falcongrammarschool.com",
-        href: "https://falcongrammarschool.com/",
-        title: "Falcon Grammar School",
-        category: "SCHOOL WEBSITE",
-        description: "Education-focused website design & development"
       },
       {
         src: "images/projects/jobzinfo-1200.webp",
         alt: "Jobzinfo jobs and careers website homepage built by WP Designer Lab",
         url: "jobzinfo.pk",
-        href: "https://jobzinfo.pk/",
-        title: "Jobzinfo",
-        category: "OWN JOB PORTAL",
-        description: "Jobs, careers and listings platform"
       },
       {
         src: "images/projects/uzai-1200.webp",
         alt: "UZAI Learning educational resources platform homepage built by WP Designer Lab",
         url: "uzailearning.com",
-        href: "https://uzailearning.com/",
-        title: "UZAI Learning",
-        category: "OWN DIGITAL PLATFORM",
-        description: "Jobs, past papers & learning resources"
       },
       {
         src: "images/projects/gardenguard-1200.webp",
         alt: "Gardens Guard website homepage built by WP Designer Lab",
         url: "gardensguard.com.pk",
-        href: "https://gardensguard.com.pk/",
-        title: "Gardens Guard",
-        category: "SERVICE WEBSITE",
-        description: "Garden care and maintenance website"
       }
     ];
 
-    var title = $("#hero-slide-title");
+    var media = image.parentNode;
     var url = $("#hero-slide-url");
-    var category = $("#hero-slide-category");
-    var description = $("#hero-slide-description");
-    var link = $("#hero-slide-link");
     var counter = $("#hero-slide-count");
     var prev = $("#hero-slide-prev");
     var next = $("#hero-slide-next");
@@ -323,35 +303,88 @@
     var current = 0;
     var timer = null;
     var interval = 5000;
+    var fadeMs = reduceMotion ? 0 : 850;
 
-    slides.forEach(function (slide, i) {
-      if (i === 0) return;
+    // Second stacked image for seamless crossfades (first one is in the HTML).
+    var second = document.createElement("img");
+    second.alt = "";
+    second.setAttribute("aria-hidden", "true");
+    second.decoding = "async";
+    media.appendChild(second);
+    var layers = [image, second];
+    var activeLayer = 0;
+    var seq = 0;
+    var cleanupTimer = null;
+
+    // Preload and decode every slide up front so switching never waits on the network.
+    slides.forEach(function (slide) {
       var preload = new Image();
+      preload.decoding = "async";
       preload.src = slide.src;
+      if (typeof preload.decode === "function") preload.decode().catch(function () {});
     });
 
+    function whenDecoded(img) {
+      if (typeof img.decode === "function") return img.decode().catch(function () {});
+      if (img.complete && img.naturalWidth) return Promise.resolve();
+      return new Promise(function (resolve) {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+      });
+    }
+
     function show(index) {
-      current = (index + slides.length) % slides.length;
-      var slide = slides[current];
-      image.classList.add("is-changing");
-      window.setTimeout(function () {
-        image.src = slide.src;
-        image.alt = slide.alt;
-        if (title) title.textContent = slide.title;
-        if (url) url.textContent = slide.url;
-        if (category) category.textContent = slide.category;
-        if (description) description.textContent = slide.description;
-        if (link) { link.href = slide.href || ("https://" + slide.url); link.setAttribute("aria-label", "Visit " + slide.title + " website"); }
-        if (counter) counter.innerHTML = String(current + 1).padStart(2, "0") + " <b>/ " + String(slides.length).padStart(2, "0") + "</b>";
-        dots.forEach(function (dot, i) {
-          var active = i === current;
-          dot.classList.toggle("is-active", active);
-          if (active) dot.setAttribute("aria-current", "true");
-          else dot.removeAttribute("aria-current");
+      var target = (index + slides.length) % slides.length;
+      var slide = slides[target];
+      var token = ++seq;
+      current = target;
+
+      // If a previous fade is still running, settle it instantly before starting a new one.
+      if (cleanupTimer) {
+        window.clearTimeout(cleanupTimer);
+        cleanupTimer = null;
+        media.classList.add("is-snapping");
+        void media.offsetWidth;
+        layers.forEach(function (layer, i) {
+          layer.classList.toggle("is-visible", i === activeLayer);
+          layer.classList.remove("is-entering");
         });
-        image.onload = function () { image.classList.remove("is-changing"); };
-        if (image.complete) image.classList.remove("is-changing");
-      }, 220);
+        media.classList.remove("is-snapping");
+      }
+
+      var outgoing = layers[activeLayer];
+      var incoming = layers[1 - activeLayer];
+      incoming.src = slide.src;
+      incoming.alt = slide.alt;
+
+      whenDecoded(incoming).then(function () {
+        if (token !== seq) return;
+        // Let the decoded frame paint at opacity 0 before starting the fade.
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            if (token !== seq) return;
+            if (url) url.textContent = slide.url;
+            if (counter) counter.innerHTML = String(target + 1).padStart(2, "0") + " <b>/ " + String(slides.length).padStart(2, "0") + "</b>";
+            dots.forEach(function (dot, i) {
+              var active = i === target;
+              dot.classList.toggle("is-active", active);
+              if (active) dot.setAttribute("aria-current", "true");
+              else dot.removeAttribute("aria-current");
+            });
+            // Incoming fades in on top while outgoing stays fully opaque underneath.
+            incoming.classList.add("is-visible", "is-entering");
+            incoming.removeAttribute("aria-hidden");
+            activeLayer = 1 - activeLayer;
+            cleanupTimer = window.setTimeout(function () {
+              cleanupTimer = null;
+              if (token !== seq) return;
+              incoming.classList.remove("is-entering");
+              outgoing.classList.remove("is-visible");
+              outgoing.setAttribute("aria-hidden", "true");
+            }, fadeMs);
+          });
+        });
+      });
     }
 
     function stop() {
